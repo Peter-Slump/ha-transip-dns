@@ -1,0 +1,31 @@
+name: TransIP DNS Updater
+version: "1.0.0"
+slug: transip_dns
+description: Updates TransIP DNS A and AAAA records with your current public IP addresses
+url: https://github.com/Peter-Slump/ha-transip-dns
+arch:
+  - aarch64
+  - amd64
+  - armv7
+  - armhf
+init: false
+startup: services
+boot: auto
+options:
+  domain: ""
+  subdomain: ""
+  username: ""
+  private_key: ""
+  ttl: 300
+  interval: 300
+  ipv4_check_url: ""
+  ipv6_check_url: ""
+schema:
+  domain: str
+  subdomain: str
+  username: str
+  private_key: password
+  ttl: "int(60,)"
+  interval: "int(60,)"
+  ipv4_check_url: "str?"
+  ipv6_check_url: "str?"

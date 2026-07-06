@@ -1,0 +1,25 @@
+configuration:
+  domain:
+    name: Domain
+    description: The TransIP-managed domain to update (e.g. example.nl)
+  subdomain:
+    name: Subdomain
+    description: DNS record name (e.g. home). Use @ or leave empty for the apex domain
+  username:
+    name: TransIP username
+    description: Your TransIP account login
+  private_key:
+    name: API private key
+    description: PEM private key from the TransIP control panel (API → Key Pair)
+  ttl:
+    name: TTL
+    description: DNS record TTL in seconds
+  interval:
+    name: Check interval
+    description: How often to check for IP changes, in seconds
+  ipv4_check_url:
+    name: IPv4 check URL
+    description: URL to fetch your public IPv4 address (default api.ipify.org)
+  ipv6_check_url:
+    name: IPv6 check URL
+    description: URL to fetch your public IPv6 address (default api6.ipify.org)
