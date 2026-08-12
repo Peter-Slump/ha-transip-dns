@@ -1,5 +1,5 @@
 name: TransIP DNS Updater
-version: "1.0.1"
+version: "1.0.2"
 slug: transip_dns
 description: Updates TransIP DNS A and AAAA records with your current public IP addresses
 url: https://github.com/Peter-Slump/ha-transip-dns

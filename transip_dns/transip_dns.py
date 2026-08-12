@@ -75,7 +75,9 @@ def find_record(records, name: str, record_type: str):
     return None
 
 
-def upsert_dns_record(domain, records, name: str, record_type: str, content: str, ttl: int) -> None:
+def upsert_dns_record(
+    domain, records, name: str, record_type: str, content: str, ttl: int
+) -> None:
     existing = find_record(records, name, record_type)
     expire = existing.expire if existing else ttl
 
@@ -88,9 +90,20 @@ def upsert_dns_record(domain, records, name: str, record_type: str, content: str
 
     if existing:
         if existing.content == content:
-            log.info("DNS %s record for %r already set to %s", record_type, name or "@", content)
+            log.info(
+                "DNS %s record for %r already set to %s",
+                record_type,
+                name or "@",
+                content,
+            )
             return
-        log.info("Updating %s record %r: %s -> %s", record_type, name or "@", existing.content, content)
+        log.info(
+            "Updating %s record %r: %s -> %s",
+            record_type,
+            name or "@",
+            existing.content,
+            content,
+        )
         domain.dns.update(entry)
     else:
         log.info("Creating %s record %r -> %s", record_type, name or "@", content)
@@ -106,7 +119,7 @@ def update_transip_dns(
     ipv4: str | None,
     ipv6: str | None,
 ) -> None:
-    client = transip.TransIP(login=username, private_key=private_key)
+    client = transip.TransIP(login=username, private_key=private_key, global_key=True)
     domain = client.domains.get(domain_name)
     records = domain.dns.list()
 
